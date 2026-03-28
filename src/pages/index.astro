@@ -7,44 +7,1456 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- Film Grain Overlay -->
+    <div class="film-grain"></div>
+
+    <!-- Floating Particles Canvas -->
+    <canvas id="particles" class="particles-canvas"></canvas>
+
+    <Header />
+
+    <main>
+      <!-- ========== HERO SECTION ========== -->
+      <section class="hero" id="hero">
+        <canvas id="hero-grid" class="hero-grid-canvas"></canvas>
+        <div class="hero-content">
+          <div class="hero-label mono">
+            <span class="hero-label-line"></span>
+            MUSIC PRODUCER & AUDIO ENGINEER
+          </div>
+          <h1 class="hero-title glitch outline-text" data-text="KILLSTREET STUDIO">
+            KILLSTREET<br/>STUDIO
+          </h1>
+          <p class="hero-sub">
+            <span class="text-accent mono">BABYPAUUL</span>
+            <span class="text-dim">&mdash;</span>
+            High Fidelity Sound Design & AI-Powered Creativity
+          </p>
+          <div class="hero-actions">
+            <a href="#beats" class="btn btn-filled">Explore Beats</a>
+            <a href="#services" class="btn">Book a Session</a>
+          </div>
+          <div class="hero-scroll-hint mono">
+            <span class="scroll-arrow"></span>
+            SCROLL TO EXPLORE
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SCROLLING MARQUEE ========== -->
+      <div class="marquee-section">
+        <div class="marquee-track">
+          <div class="marquee-content">
+            <span>HIGH FIDELITY SOUND DESIGN</span>
+            <span class="marquee-sep">//</span>
+            <span>AI-POWERED CREATIVITY</span>
+            <span class="marquee-sep">//</span>
+            <span>BABYPAUUL</span>
+            <span class="marquee-sep">//</span>
+            <span>KILLSTREET STUDIO</span>
+            <span class="marquee-sep">//</span>
+            <span>HIGH FIDELITY SOUND DESIGN</span>
+            <span class="marquee-sep">//</span>
+            <span>AI-POWERED CREATIVITY</span>
+            <span class="marquee-sep">//</span>
+            <span>BABYPAUUL</span>
+            <span class="marquee-sep">//</span>
+            <span>KILLSTREET STUDIO</span>
+            <span class="marquee-sep">//</span>
+          </div>
+          <div class="marquee-content" aria-hidden="true">
+            <span>HIGH FIDELITY SOUND DESIGN</span>
+            <span class="marquee-sep">//</span>
+            <span>AI-POWERED CREATIVITY</span>
+            <span class="marquee-sep">//</span>
+            <span>BABYPAUUL</span>
+            <span class="marquee-sep">//</span>
+            <span>KILLSTREET STUDIO</span>
+            <span class="marquee-sep">//</span>
+            <span>HIGH FIDELITY SOUND DESIGN</span>
+            <span class="marquee-sep">//</span>
+            <span>AI-POWERED CREATIVITY</span>
+            <span class="marquee-sep">//</span>
+            <span>BABYPAUUL</span>
+            <span class="marquee-sep">//</span>
+            <span>KILLSTREET STUDIO</span>
+            <span class="marquee-sep">//</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== BEAT STORE SECTION ========== -->
+      <section class="section" id="beats">
+        <div class="section-label reveal">// 001 &mdash; BEAT STORE</div>
+        <h2 class="section-title outline-text reveal">BEAT<br/>STORE</h2>
+        <p class="section-intro text-dim reveal" style="max-width: 600px; margin-bottom: 48px;">
+          Premium instrumentals crafted with surgical precision. Each beat is mixed and mastered for professional release quality.
+        </p>
+        <div class="grid-3">
+          <!-- Beat Card 1 -->
+          <div class="glass-card beat-card reveal">
+            <div class="beat-card-visual">
+              <div class="beat-waveform"></div>
+              <button class="beat-play" data-track="phantom-drive" aria-label="Play Phantom Drive">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </button>
+            </div>
+            <div class="beat-card-info">
+              <h3 class="beat-title">PHANTOM DRIVE</h3>
+              <div class="beat-meta mono">
+                <span>140 BPM</span>
+                <span class="text-dim">|</span>
+                <span>TRAP</span>
+                <span class="text-dim">|</span>
+                <span>Dm</span>
+              </div>
+              <div class="beat-tags">
+                <span class="beat-tag">Dark</span>
+                <span class="beat-tag">Cinematic</span>
+                <span class="beat-tag">808</span>
+              </div>
+              <div class="beat-pricing">
+                <span class="beat-price mono">$29.99</span>
+                <button class="btn btn-filled beat-buy" data-beat="phantom-drive" data-price="29.99">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beat Card 2 -->
+          <div class="glass-card beat-card reveal">
+            <div class="beat-card-visual">
+              <div class="beat-waveform"></div>
+              <button class="beat-play" data-track="neon-rain" aria-label="Play Neon Rain">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </button>
+            </div>
+            <div class="beat-card-info">
+              <h3 class="beat-title">NEON RAIN</h3>
+              <div class="beat-meta mono">
+                <span>128 BPM</span>
+                <span class="text-dim">|</span>
+                <span>R&B</span>
+                <span class="text-dim">|</span>
+                <span>Am</span>
+              </div>
+              <div class="beat-tags">
+                <span class="beat-tag">Moody</span>
+                <span class="beat-tag">Ambient</span>
+                <span class="beat-tag">Vocal</span>
+              </div>
+              <div class="beat-pricing">
+                <span class="beat-price mono">$34.99</span>
+                <button class="btn btn-filled beat-buy" data-beat="neon-rain" data-price="34.99">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beat Card 3 -->
+          <div class="glass-card beat-card reveal">
+            <div class="beat-card-visual">
+              <div class="beat-waveform"></div>
+              <button class="beat-play" data-track="void-walker" aria-label="Play Void Walker">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </button>
+            </div>
+            <div class="beat-card-info">
+              <h3 class="beat-title">VOID WALKER</h3>
+              <div class="beat-meta mono">
+                <span>160 BPM</span>
+                <span class="text-dim">|</span>
+                <span>DRILL</span>
+                <span class="text-dim">|</span>
+                <span>Em</span>
+              </div>
+              <div class="beat-tags">
+                <span class="beat-tag">Aggressive</span>
+                <span class="beat-tag">Hard</span>
+                <span class="beat-tag">UK</span>
+              </div>
+              <div class="beat-pricing">
+                <span class="beat-price mono">$24.99</span>
+                <button class="btn btn-filled beat-buy" data-beat="void-walker" data-price="24.99">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== MUSIC SECTION ========== -->
+      <section class="section" id="music">
+        <div class="section-label reveal">// 002 &mdash; RELEASES</div>
+        <h2 class="section-title outline-text reveal">MUSIC</h2>
+        <div class="grid-2">
+          <!-- Music Card 1 -->
+          <div class="glass-card music-card reveal-left">
+            <div class="music-card-art">
+              <div class="music-art-placeholder">
+                <span class="outline-text" style="font-size: 3rem;">01</span>
+              </div>
+            </div>
+            <div class="music-card-info">
+              <span class="mono text-accent mb-sm" style="display:block;">SINGLE</span>
+              <h3 class="music-title">REDLINE</h3>
+              <p class="text-dim" style="font-size: 0.9rem;">An aggressive sonic journey through distorted frequencies and broken rhythms.</p>
+              <div class="music-meta mono">
+                <span>03:42</span>
+                <span class="text-dim">|</span>
+                <span>2024</span>
+              </div>
+              <button class="btn music-listen" data-track="redline">Listen Now</button>
+            </div>
+          </div>
+
+          <!-- Music Card 2 -->
+          <div class="glass-card music-card reveal-right">
+            <div class="music-card-art">
+              <div class="music-art-placeholder">
+                <span class="outline-text" style="font-size: 3rem;">02</span>
+              </div>
+            </div>
+            <div class="music-card-info">
+              <span class="mono text-accent mb-sm" style="display:block;">EP</span>
+              <h3 class="music-title">SIGNAL DECAY</h3>
+              <p class="text-dim" style="font-size: 0.9rem;">Five tracks exploring the intersection of analog warmth and digital precision.</p>
+              <div class="music-meta mono">
+                <span>18:24</span>
+                <span class="text-dim">|</span>
+                <span>2024</span>
+              </div>
+              <button class="btn music-listen" data-track="signal-decay">Listen Now</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECOND MARQUEE ========== -->
+      <div class="marquee-section marquee-reverse">
+        <div class="marquee-track">
+          <div class="marquee-content marquee-slow">
+            <span>MIXING</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>MASTERING</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>PRODUCTION</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>SOUND DESIGN</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>AI GENERATION</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>VOCAL TUNING</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>MIXING</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>MASTERING</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>PRODUCTION</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>SOUND DESIGN</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>AI GENERATION</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>VOCAL TUNING</span>
+            <span class="marquee-sep">&bull;</span>
+          </div>
+          <div class="marquee-content marquee-slow" aria-hidden="true">
+            <span>MIXING</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>MASTERING</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>PRODUCTION</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>SOUND DESIGN</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>AI GENERATION</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>VOCAL TUNING</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>MIXING</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>MASTERING</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>PRODUCTION</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>SOUND DESIGN</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>AI GENERATION</span>
+            <span class="marquee-sep">&bull;</span>
+            <span>VOCAL TUNING</span>
+            <span class="marquee-sep">&bull;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SERVICES SECTION ========== -->
+      <section class="section" id="services">
+        <div class="section-label reveal">// 003 &mdash; SERVICES</div>
+        <h2 class="section-title outline-text reveal">AUDIO<br/>ENGINEERING</h2>
+        <div class="grid-3">
+          <div class="glass-card service-card reveal">
+            <div class="service-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <h3 class="service-title">MIXING & MASTERING</h3>
+            <p class="text-dim" style="font-size:0.9rem;line-height:1.6;">
+              Industry-standard mixing with surgical EQ, dynamic compression, and spatial processing. Your records delivered release-ready.
+            </p>
+            <div class="service-price mono">
+              <span class="text-accent">FROM $150</span>
+              <span class="text-dim">/ TRACK</span>
+            </div>
+          </div>
+
+          <div class="glass-card service-card reveal">
+            <div class="service-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </div>
+            <h3 class="service-title">VOCAL PRODUCTION</h3>
+            <p class="text-dim" style="font-size:0.9rem;line-height:1.6;">
+              Full vocal chain processing including tuning, harmonies, ad-libs, and creative FX. Remote sessions available worldwide.
+            </p>
+            <div class="service-price mono">
+              <span class="text-accent">FROM $100</span>
+              <span class="text-dim">/ SESSION</span>
+            </div>
+          </div>
+
+          <div class="glass-card service-card reveal">
+            <div class="service-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+                <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+                <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/>
+                <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+              </svg>
+            </div>
+            <h3 class="service-title">CUSTOM PRODUCTION</h3>
+            <p class="text-dim" style="font-size:0.9rem;line-height:1.6;">
+              Bespoke beat production tailored to your vision. From concept to finished instrumental, every sound crafted from scratch.
+            </p>
+            <div class="service-price mono">
+              <span class="text-accent">FROM $250</span>
+              <span class="text-dim">/ BEAT</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== AI STUDIO SECTION ========== -->
+      <section class="section ai-section" id="ai-studio">
+        <div class="ai-bg-glow"></div>
+        <div class="section-label reveal">// 004 &mdash; AI STUDIO</div>
+        <h2 class="section-title outline-text reveal">AI-POWERED<br/>CREATIVITY</h2>
+        <div class="ai-grid">
+          <div class="ai-description reveal-left">
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 24px;">
+              Leveraging cutting-edge artificial intelligence to push sonic boundaries. 
+              Custom-trained models for unique sound generation, intelligent mixing assistance, 
+              and experimental audio design that bridges the gap between human creativity and machine precision.
+            </p>
+            <div class="ai-capabilities">
+              <div class="ai-cap">
+                <span class="ai-cap-num mono text-accent">01</span>
+                <span>AI-Assisted Sound Design</span>
+              </div>
+              <div class="ai-cap">
+                <span class="ai-cap-num mono text-accent">02</span>
+                <span>Neural Audio Synthesis</span>
+              </div>
+              <div class="ai-cap">
+                <span class="ai-cap-num mono text-accent">03</span>
+                <span>Intelligent Mixing Engine</span>
+              </div>
+              <div class="ai-cap">
+                <span class="ai-cap-num mono text-accent">04</span>
+                <span>Generative Composition</span>
+              </div>
+              <div class="ai-cap">
+                <span class="ai-cap-num mono text-accent">05</span>
+                <span>Stem Separation & Reconstruction</span>
+              </div>
+            </div>
+          </div>
+          <div class="ai-visual reveal-right">
+            <div class="ai-orb-container">
+              <div class="ai-orb"></div>
+              <div class="ai-orb-ring"></div>
+              <div class="ai-orb-ring ai-orb-ring-2"></div>
+              <div class="ai-orb-ring ai-orb-ring-3"></div>
+            </div>
+            <div class="ai-stats">
+              <div class="ai-stat glass-card">
+                <span class="ai-stat-val mono text-accent">50K+</span>
+                <span class="ai-stat-label mono text-dim">SAMPLES PROCESSED</span>
+              </div>
+              <div class="ai-stat glass-card">
+                <span class="ai-stat-val mono text-accent">< 2s</span>
+                <span class="ai-stat-label mono text-dim">GENERATION TIME</span>
+              </div>
+              <div class="ai-stat glass-card">
+                <span class="ai-stat-val mono text-accent">99.2%</span>
+                <span class="ai-stat-label mono text-dim">FIDELITY SCORE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CONTACT / CTA SECTION ========== -->
+      <section class="section" id="contact">
+        <div class="cta-container reveal">
+          <div class="section-label">// 005 &mdash; LET'S WORK</div>
+          <h2 class="cta-title outline-text">READY TO<br/>CREATE?</h2>
+          <p class="text-dim" style="max-width: 500px; margin-bottom: 40px; font-size: 1.05rem; line-height: 1.7;">
+            Whether you need a custom beat, professional mixing, or want to explore AI-powered sound design, 
+            let's build something that hits different.
+          </p>
+          <div class="cta-actions">
+            <a href="mailto:contact@killstreet.studio" class="btn btn-filled">Get in Touch</a>
+            <a href="https://instagram.com/babypauul" target="_blank" rel="noopener" class="btn">Follow the Journey</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+
+    <!-- ========== AUDIO PLAYER (Fixed Bottom) ========== -->
+    <div class="audio-player" id="audio-player">
+      <div class="player-inner">
+        <div class="player-info">
+          <div class="player-art">
+            <div class="player-art-inner"></div>
+          </div>
+          <div class="player-text">
+            <span class="player-title">NO TRACK SELECTED</span>
+            <span class="player-artist mono text-dim">BABYPAUUL</span>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button class="player-btn player-prev" aria-label="Previous track">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button class="player-btn player-play" id="player-play" aria-label="Play/Pause">
+            <svg class="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg class="pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="player-btn player-next" aria-label="Next track">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+        <div class="player-progress">
+          <span class="player-time mono">0:00</span>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="player-duration mono">0:00</span>
+        </div>
+        <div class="player-volume">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <div class="volume-bar">
+            <div class="volume-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== CART DRAWER ========== -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+      <div class="cart-header">
+        <h3 class="cart-heading">YOUR CART</h3>
+        <button class="cart-close" id="cart-close" aria-label="Close cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <div class="cart-empty">
+          <p class="text-dim mono" style="text-align:center;">Your cart is empty</p>
+        </div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span class="mono text-dim">TOTAL</span>
+          <span class="mono text-accent cart-total-val" id="cart-total">$0.00</span>
+        </div>
+        <button class="btn btn-filled" style="width:100%;justify-content:center;">CHECKOUT</button>
+      </div>
+    </div>
+  </body>
 </html>
+
+<style>
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+  .hero-grid-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+  }
+  .hero-label-line {
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .hero-title {
+    font-size: clamp(4rem, 12vw, 12rem);
+    line-height: 0.9;
+    margin-bottom: 32px;
+    -webkit-text-stroke-width: 2px;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text-dim);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 80px;
+  }
+  .hero-scroll-hint {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--text-dim);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: float 2s ease-in-out infinite;
+  }
+  .scroll-arrow {
+    display: block;
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, transparent, var(--accent));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ---- PARTICLES ---- */
+  .particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ---- MARQUEE ---- */
+  .marquee-section {
+    padding: 24px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 20s linear infinite;
+  }
+  .marquee-reverse .marquee-track {
+    animation-direction: reverse;
+  }
+  .marquee-content {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding-right: 32px;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(245, 245, 245, 0.15);
+    white-space: nowrap;
+  }
+  .marquee-sep {
+    color: var(--accent);
+    opacity: 0.5;
+  }
+  .marquee-slow {
+    /* inherits parent animation */
+  }
+  @keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---- BEAT CARDS ---- */
+  .beat-card {
+    padding: 0;
+    overflow: hidden;
+  }
+  .beat-card-visual {
+    position: relative;
+    height: 140px;
+    background: linear-gradient(135deg, rgba(225, 6, 0, 0.05), rgba(10, 10, 10, 0.9));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .beat-waveform {
+    width: 80%;
+    height: 40px;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(225, 6, 0, 0.3) 0px,
+      rgba(225, 6, 0, 0.3) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40'%3E%3Cpath d='M0 20 Q10 5 20 20 Q30 35 40 20 Q50 8 60 20 Q70 32 80 20 Q90 5 100 20 Q110 38 120 20 Q130 2 140 20 Q150 35 160 20 Q170 8 180 20 Q190 30 200 20' fill='none' stroke='white' stroke-width='40'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40'%3E%3Cpath d='M0 20 Q10 5 20 20 Q30 35 40 20 Q50 8 60 20 Q70 32 80 20 Q90 5 100 20 Q110 38 120 20 Q130 2 140 20 Q150 35 160 20 Q170 8 180 20 Q190 30 200 20' fill='none' stroke='white' stroke-width='40'/%3E%3C/svg%3E");
+    mask-size: cover;
+    -webkit-mask-size: cover;
+  }
+  .beat-play {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    background: rgba(5, 5, 5, 0.8);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    transition: all 0.3s ease;
+  }
+  .beat-play:hover {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+  .beat-card-info {
+    padding: 20px;
+  }
+  .beat-title {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  .beat-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    margin-bottom: 12px;
+    color: var(--text-dim);
+  }
+  .beat-tags {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .beat-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    color: var(--text-dim);
+  }
+  .beat-pricing {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .beat-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .beat-buy {
+    padding: 8px 16px;
+    font-size: 0.75rem;
+  }
+
+  /* ---- MUSIC CARDS ---- */
+  .music-card {
+    display: flex;
+    overflow: hidden;
+  }
+  .music-card-art {
+    width: 200px;
+    min-height: 200px;
+    background: linear-gradient(135deg, rgba(225, 6, 0, 0.08), var(--bg-card));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .music-art-placeholder {
+    text-align: center;
+  }
+  .music-card-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .music-title {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+  }
+  .music-meta {
+    display: flex;
+    gap: 8px;
+    font-size: 0.75rem;
+    margin: 12px 0 16px;
+    color: var(--text-dim);
+  }
+  .music-listen {
+    padding: 8px 20px;
+    font-size: 0.8rem;
+    align-self: flex-start;
+  }
+  @media (max-width: 640px) {
+    .music-card {
+      flex-direction: column;
+    }
+    .music-card-art {
+      width: 100%;
+      min-height: 150px;
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+  }
+
+  /* ---- SERVICE CARDS ---- */
+  .service-card {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    border: 1px solid rgba(225, 6, 0, 0.2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(225, 6, 0, 0.03);
+  }
+  .service-title {
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+  }
+  .service-price {
+    font-size: 0.85rem;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    margin-top: auto;
+  }
+
+  /* ---- AI STUDIO ---- */
+  .ai-section {
+    position: relative;
+    overflow: hidden;
+  }
+  .ai-bg-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 600px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(225, 6, 0, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .ai-capabilities {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ai-cap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-left: 2px solid rgba(225, 6, 0, 0.3);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+  .ai-cap:hover {
+    border-left-color: var(--accent);
+    background: rgba(225, 6, 0, 0.03);
+    padding-left: 20px;
+  }
+  .ai-cap-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .ai-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  .ai-orb-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ai-orb {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--accent), #5a0200);
+    box-shadow: 0 0 40px var(--accent-glow), 0 0 80px var(--accent-glow-soft);
+    animation: orbPulse 3s ease-in-out infinite;
+  }
+  .ai-orb-ring {
+    position: absolute;
+    border: 1px solid rgba(225, 6, 0, 0.2);
+    border-radius: 50%;
+    width: 140px;
+    height: 140px;
+    animation: ringRotate 8s linear infinite;
+  }
+  .ai-orb-ring-2 {
+    width: 180px;
+    height: 180px;
+    animation-duration: 12s;
+    animation-direction: reverse;
+    border-style: dashed;
+  }
+  .ai-orb-ring-3 {
+    width: 210px;
+    height: 210px;
+    animation-duration: 16s;
+    border-color: rgba(225, 6, 0, 0.1);
+  }
+  @keyframes orbPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 40px var(--accent-glow), 0 0 80px var(--accent-glow-soft); }
+    50% { transform: scale(1.1); box-shadow: 0 0 60px var(--accent-glow), 0 0 120px var(--accent-glow-soft); }
+  }
+  @keyframes ringRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .ai-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ai-stat {
+    padding: 16px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ai-stat-val {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .ai-stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+  }
+  @media (max-width: 768px) {
+    .ai-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  /* ---- CTA ---- */
+  .cta-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 0;
+  }
+  .cta-title {
+    font-size: clamp(3rem, 8vw, 8rem);
+    margin-bottom: 24px;
+    -webkit-text-stroke-width: 2px;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* ---- AUDIO PLAYER ---- */
+  .audio-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 12px 24px;
+  }
+  .player-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+  }
+  .player-art {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .player-art-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(225, 6, 0, 0.2), var(--bg-card));
+  }
+  .player-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .player-title {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .player-artist {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+  .player-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .player-btn {
+    background: none;
+    border: none;
+    color: var(--text);
+    cursor: none;
+    padding: 8px;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .player-btn:hover {
+    color: var(--accent);
+  }
+  .player-play {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+  }
+  .player-play:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--accent-glow-soft);
+  }
+  .player-progress {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .player-time, .player-duration {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    min-width: 35px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: none;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    box-shadow: 0 0 8px var(--accent-glow);
+    transition: width 0.1s linear;
+  }
+  .player-volume {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+  }
+  .volume-bar {
+    width: 60px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .volume-fill {
+    width: 70%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  @media (max-width: 768px) {
+    .player-volume { display: none; }
+    .player-progress { display: none; }
+    .player-info { min-width: auto; }
+  }
+
+  /* ---- CART DRAWER ---- */
+  .cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .cart-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    max-width: 90vw;
+    height: 100%;
+    background: var(--bg);
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+    z-index: 2001;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.4s ease;
+  }
+  .cart-drawer.active {
+    right: 0;
+  }
+  .cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .cart-heading {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+  }
+  .cart-close {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    cursor: none;
+    padding: 4px;
+    transition: color 0.3s ease;
+  }
+  .cart-close:hover {
+    color: var(--accent);
+  }
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+  }
+  .cart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  .cart-footer {
+    padding: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 1rem;
+  }
+  .cart-total-val {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  /* ---- Section intro ---- */
+  .section-intro {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+</style>
+
+<script>
+  // ========== CUSTOM CURSOR ==========
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursor-ring');
+
+  document.addEventListener('mousemove', (e) => {
+    if (cursor && cursorRing) {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      cursorRing.style.left = e.clientX + 'px';
+      cursorRing.style.top = e.clientY + 'px';
+    }
+  });
+
+  // Hover effect on interactive elements
+  document.querySelectorAll('a, button, .beat-card, .music-card, .service-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor?.classList.add('hover');
+      cursorRing?.classList.add('hover');
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor?.classList.remove('hover');
+      cursorRing?.classList.remove('hover');
+    });
+  });
+
+  // ========== SCROLL REVEAL ==========
+  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // ========== FLOATING PARTICLES ==========
+  const particleCanvas = document.getElementById('particles') as HTMLCanvasElement;
+  if (particleCanvas) {
+    const pCtx = particleCanvas.getContext('2d');
+    let particles: Array<{x: number; y: number; vx: number; vy: number; size: number; alpha: number}> = [];
+
+    function resizeParticles() {
+      if (!particleCanvas) return;
+      particleCanvas.width = window.innerWidth;
+      particleCanvas.height = window.innerHeight;
+    }
+    resizeParticles();
+    window.addEventListener('resize', resizeParticles);
+
+    // Create particles
+    for (let i = 0; i < 60; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        size: Math.random() * 2 + 0.5,
+        alpha: Math.random() * 0.3 + 0.05
+      });
+    }
+
+    function animateParticles() {
+      if (!pCtx || !particleCanvas) return;
+      pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = particleCanvas.width;
+        if (p.x > particleCanvas.width) p.x = 0;
+        if (p.y < 0) p.y = particleCanvas.height;
+        if (p.y > particleCanvas.height) p.y = 0;
+
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        pCtx.fillStyle = `rgba(225, 6, 0, ${p.alpha})`;
+        pCtx.fill();
+      });
+
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  }
+
+  // ========== HERO WIREFRAME GRID ==========
+  const heroCanvas = document.getElementById('hero-grid') as HTMLCanvasElement;
+  if (heroCanvas) {
+    const hCtx = heroCanvas.getContext('2d');
+    let mouseX = 0;
+    let mouseY = 0;
+
+    function resizeHero() {
+      if (!heroCanvas) return;
+      heroCanvas.width = heroCanvas.offsetWidth;
+      heroCanvas.height = heroCanvas.offsetHeight;
+    }
+    resizeHero();
+    window.addEventListener('resize', resizeHero);
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function drawGrid() {
+      if (!hCtx || !heroCanvas) return;
+      hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+
+      const cols = 30;
+      const rows = 20;
+      const cellW = heroCanvas.width / cols;
+      const cellH = heroCanvas.height / rows;
+      const centerX = heroCanvas.width / 2;
+      const centerY = heroCanvas.height / 2;
+
+      hCtx.strokeStyle = 'rgba(225, 6, 0, 0.08)';
+      hCtx.lineWidth = 0.5;
+
+      // Perspective grid lines - vertical
+      for (let i = 0; i <= cols; i++) {
+        const x = i * cellW;
+        const dx = (mouseX - centerX) * 0.02;
+        const dy = (mouseY - centerY) * 0.02;
+
+        const distFromCenter = Math.abs(x - centerX) / centerX;
+        const warp = distFromCenter * dx;
+
+        hCtx.beginPath();
+        hCtx.moveTo(x + warp * 0.5, 0);
+        hCtx.lineTo(x + warp, heroCanvas.height);
+        hCtx.stroke();
+      }
+
+      // Perspective grid lines - horizontal
+      for (let j = 0; j <= rows; j++) {
+        const y = j * cellH;
+        const dy = (mouseY - centerY) * 0.02;
+
+        const distFromCenter = Math.abs(y - centerY) / centerY;
+        const warp = distFromCenter * dy;
+
+        hCtx.beginPath();
+        hCtx.moveTo(0, y + warp * 0.5);
+        hCtx.lineTo(heroCanvas.width, y + warp);
+        hCtx.stroke();
+      }
+
+      // Add glow at mouse position
+      const gradient = hCtx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 200);
+      gradient.addColorStop(0, 'rgba(225, 6, 0, 0.06)');
+      gradient.addColorStop(1, 'rgba(225, 6, 0, 0)');
+      hCtx.fillStyle = gradient;
+      hCtx.fillRect(0, 0, heroCanvas.width, heroCanvas.height);
+
+      requestAnimationFrame(drawGrid);
+    }
+    drawGrid();
+  }
+
+  // ========== CART DRAWER ==========
+  const cartToggle = document.getElementById('cart-toggle');
+  const cartClose = document.getElementById('cart-close');
+  const cartDrawer = document.getElementById('cart-drawer');
+  const cartOverlay = document.getElementById('cart-overlay');
+  const cartItems = document.getElementById('cart-items');
+  const cartTotal = document.getElementById('cart-total');
+  const cartCount = document.getElementById('cart-count');
+
+  let cart: Array<{name: string; price: number}> = [];
+
+  function openCart() {
+    cartDrawer?.classList.add('active');
+    cartOverlay?.classList.add('active');
+  }
+  function closeCart() {
+    cartDrawer?.classList.remove('active');
+    cartOverlay?.classList.remove('active');
+  }
+
+  cartToggle?.addEventListener('click', openCart);
+  cartClose?.addEventListener('click', closeCart);
+  cartOverlay?.addEventListener('click', closeCart);
+
+  function updateCart() {
+    if (!cartItems || !cartTotal || !cartCount) return;
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    cartCount.textContent = cart.length.toString();
+    cartTotal.textContent = '$' + total.toFixed(2);
+
+    if (cart.length === 0) {
+      cartItems.innerHTML = '<div class="cart-empty"><p class="text-dim mono" style="text-align:center;">Your cart is empty</p></div>';
+    } else {
+      cartItems.innerHTML = cart.map((item, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
+          <div>
+            <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">${item.name}</div>
+            <div class="mono text-dim" style="font-size:0.7rem;">LEASE LICENSE</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="mono" style="font-size:0.9rem;">$${item.price.toFixed(2)}</span>
+            <button onclick="removeFromCart(${i})" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:1.1rem;padding:0;">&times;</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  // Make removeFromCart globally accessible
+  (window as any).removeFromCart = function(index: number) {
+    cart.splice(index, 1);
+    updateCart();
+  };
+
+  // Add to cart buttons
+  document.querySelectorAll('.beat-buy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const beatName = (btn as HTMLElement).dataset.beat?.replace(/-/g, ' ').toUpperCase() || 'UNKNOWN';
+      const price = parseFloat((btn as HTMLElement).dataset.price || '0');
+      cart.push({ name: beatName, price });
+      updateCart();
+      openCart();
+    });
+  });
+
+  // ========== AUDIO PLAYER (UI only - no actual audio) ==========
+  const playerPlay = document.getElementById('player-play');
+  let isPlaying = false;
+
+  playerPlay?.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    const playIcon = playerPlay.querySelector('.play-icon') as HTMLElement;
+    const pauseIcon = playerPlay.querySelector('.pause-icon') as HTMLElement;
+    if (playIcon && pauseIcon) {
+      playIcon.style.display = isPlaying ? 'none' : 'block';
+      pauseIcon.style.display = isPlaying ? 'block' : 'none';
+    }
+  });
+
+  // Beat play buttons update player title
+  document.querySelectorAll('.beat-play').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const trackName = (btn as HTMLElement).dataset.track?.replace(/-/g, ' ').toUpperCase() || '';
+      const playerTitle = document.querySelector('.player-title');
+      if (playerTitle) playerTitle.textContent = trackName;
+    });
+  });
+
+  document.querySelectorAll('.music-listen').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const trackName = (btn as HTMLElement).dataset.track?.replace(/-/g, ' ').toUpperCase() || '';
+      const playerTitle = document.querySelector('.player-title');
+      if (playerTitle) playerTitle.textContent = trackName;
+    });
+  });
+</script>
